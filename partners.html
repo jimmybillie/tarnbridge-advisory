@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarnbridge · 工作室简介与机构协作 / Practice Profile &amp; Partnerships</title>
+  <meta name="description" content="Tarnbridge independent education studio profile and collaboration brief for admissions consultancies, portfolio studios, postgraduate teams, and licensed overseas law firms." />
+  <style>
+    :root {
+      --paper: #F8F6F1;
+      --stone: #EFECE4;
+      --ink: #182721;
+      --ink-2: #4A554F;
+      --ink-3: #7A847E;
+      --forest: #173026;
+      --bronze: #8B6A44;
+      --rule: rgba(24, 39, 33, 0.13);
+      --rule-strong: rgba(24, 39, 33, 0.34);
+      --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Iowan Old Style", "Baskerville", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+      --max: 1080px;
+      --gutter: clamp(20px, 5vw, 60px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    body { background: var(--paper); color: var(--ink); overflow-x: hidden; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { background: none; border: none; cursor: pointer; }
+    .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+    body[data-lang="zh"] .en { display: none !important; }
+    body[data-lang="en"] .zh { display: none !important; }
+
+    .masthead {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(248, 246, 241, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .masthead-inner {
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { display: flex; align-items: baseline; gap: 14px; }
+    .wordmark {
+      font-family: var(--serif);
+      font-size: 1.02rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--forest);
+      font-weight: 500;
+    }
+    .brand-sub { font-size: 0.78rem; color: var(--ink-3); }
+    .lang-toggle { display: inline-flex; gap: 12px; font-size: 0.82rem; color: var(--ink-3); }
+    .lang-toggle button.active {
+      color: var(--forest);
+      border-bottom: 1px solid var(--forest);
+      padding-bottom: 1px;
+      font-weight: 500;
+    }
+
+    /* Editorial Opening */
+    .opening {
+      padding-top: clamp(56px, 8vw, 112px);
+      padding-bottom: clamp(48px, 6vw, 80px);
+    }
+    .opening h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 3.8vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.26;
+      color: var(--forest);
+      max-width: 18ch;
+      margin-bottom: 24px;
+    }
+    body[data-lang="en"] .opening h1 { max-width: 24ch; }
+    .opening-lead {
+      font-size: 0.98rem;
+      color: var(--ink-2);
+      line-height: 1.92;
+      max-width: 64ch;
+    }
+
+    .band { padding-block: clamp(60px, 7.5vw, 108px); border-top: 1px solid var(--rule); }
+    .band-stone { background: var(--stone); }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: clamp(24px, 5vw, 68px);
+      align-items: start;
+    }
+    .chapter-label h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.38rem, 2vw, 1.8rem);
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+    .chapter-label p { font-size: 0.84rem; color: var(--ink-3); line-height: 1.75; }
+
+    /* Facts + Proof */
+    .facts-ledger { border-top: 1px solid var(--forest); margin-bottom: 32px; }
+    .fact-row {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 16px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.9rem;
+    }
+    .fact-row dt { color: var(--ink-3); }
+    .fact-row dd { color: var(--ink); }
+
+    .proof-strip {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 0.8fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .proof-strip figure { background: #fff; border: 1px solid var(--rule); padding: 10px; }
+    .proof-strip img { width: 100%; height: auto; display: block; }
+    .proof-strip figcaption { padding-top: 8px; font-size: 0.76rem; color: var(--ink-3); }
+
+    /* Open Rows */
+    .ledger { border-top: 1px solid var(--forest); }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1.6fr;
+      gap: 24px;
+      padding-block: 24px;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+    .ledger-row h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--forest);
+    }
+    .ledger-row p { font-size: 0.91rem; color: var(--ink-2); line-height: 1.84; }
+
+    /* Contact & Form */
+    .contact-list { border-top: 1px solid var(--forest); margin-bottom: 34px; }
+    .contact-item {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap;
+      padding-block: 16px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .contact-item span.lbl { font-size: 0.82rem; color: var(--ink-3); }
+    .contact-item strong {
+      font-family: var(--serif);
+      font-size: 1.14rem;
+      font-weight: 500;
+      color: var(--forest);
+      margin-left: 12px;
+    }
+    .copy-btn {
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 1px;
+    }
+    .copy-btn:hover { color: var(--forest); border-color: var(--forest); }
+
+    .line-form { max-width: 640px; }
+    .line-form .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .line-field { margin-bottom: 22px; }
+    .line-field label { display: block; font-size: 0.8rem; color: var(--ink-3); margin-bottom: 5px; }
+    .line-field input, .line-field select, .line-field textarea {
+      width: 100%;
+      padding: 10px 0;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule-strong);
+      font-size: 0.94rem;
+      color: var(--ink);
+      border-radius: 0;
+    }
+    .line-field input:focus, .line-field select:focus, .line-field textarea:focus {
+      outline: none;
+      border-bottom-color: var(--forest);
+    }
+    .line-field textarea { min-height: 82px; resize: vertical; }
+    .btn-submit {
+      padding: 13px 30px;
+      background: var(--forest);
+      color: var(--paper);
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+    }
+    .btn-submit:disabled { opacity: 0.55; }
+    .form-status {
+      display: none;
+      margin-top: 20px;
+      padding: 14px 16px;
+      border-left: 2px solid var(--forest);
+      background: rgba(23, 48, 38, 0.04);
+      font-size: 0.86rem;
+      color: var(--ink-2);
+    }
+    .form-status.show { display: block; }
+    .form-status.is-error { border-left-color: #9A3412; color: #7C2D12; }
+
+    .footer {
+      border-top: 1px solid var(--rule);
+      padding-block: 34px;
+      font-size: 0.8rem;
+      color: var(--ink-3);
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px;
+    }
+
+    @media (max-width: 900px) {
+      .chapter-grid, .proof-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .brand-sub { display: none; }
+      .ledger-row, .fact-row, .line-form .f-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body data-lang="zh">
+
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <div class="brand">
+        <span class="wordmark">Tarnbridge</span>
+        <span class="brand-sub zh">工作室简介与机构协作</span>
+        <span class="brand-sub en">Practice Profile &amp; Partnerships</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="active" data-set-lang="zh">中文</button>
+        <button type="button" data-set-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="opening">
+      <div class="wrap">
+        <h1 class="zh">立足成都的独立教学工作室，<br />与各领域资深机构审慎协作。</h1>
+        <h1 class="en">An Independent Teaching Practice in Chengdu,<br />Built for Specialist Partner Collaboration.</h1>
+        <p class="opening-lead zh">
+          Tarnbridge 由英国埃克塞特大学硕士 Jimmy 主理，拥有 7–8 年一线全英国际课程与标化教学经验，累计服务 500+ 国际学校家庭及海外在读留学生。我们专注于前端课程亲授与需求梳理，期待与具备成熟口碑的专业教育机构及海外持牌律所建立长期、合规的联合服务关系。
+        </p>
+        <p class="opening-lead en">
+          Led by Jimmy (MA, University of Exeter; 7–8 years of full-English teaching across 500+ families), Tarnbridge is an independent international curriculum and advisory studio in Chengdu. We focus on direct teaching and structured upstream advising, partnering with specialist consultancies and licensed overseas law firms for downstream delivery.
+        </p>
+      </div>
+    </section>
+
+    <!-- Studio Credentials & Real Teaching Evidence -->
+    <section class="band band-stone">
+      <div class="wrap chapter-grid">
+        <div class="chapter-label">
+          <h2 class="zh">我们是谁与教学实证</h2>
+          <h2 class="en">Who We Are &amp; Track Record</h2>
+          <p class="zh">真实一线授课积累的信任，是我们推荐质量的基础。</p>
+          <p class="en">Client trust built through direct academic instruction.</p>
+        </div>
+
+        <div>
+          <dl class="facts-ledger">
+            <div class="fact-row">
+              <dt><span class="zh">主理人背景</span><span class="en">Principal</span></dt>
+              <dd><span class="zh">Jimmy · 英国埃克塞特大学（University of Exeter）硕士 · 坐标成都</span><span class="en">Jimmy · MA, University of Exeter · Based in Chengdu</span></dd>
+            </div>
+            <div class="fact-row">
+              <dt><span class="zh">亲授核心课程</span><span class="en">Direct Teaching</span></dt>
+              <dd><span class="zh">IGCSE (0500/ESL/文学)、Digital SAT 阅读语法、雅思/托福/PTE、海外学术写作</span><span class="en">IGCSE (0500/ESL/Lit), Digital SAT, IELTS/TOEFL/PTE &amp; Academic Writing</span></dd>
+            </div>
+            <div class="fact-row">
+              <dt><span class="zh">前端客群来源</span><span class="en">Client Base</span></dt>
+              <dd><span class="zh">国际学校 9–12 年级家庭、英美澳加港新海外在读生、国内保研/港澳双轨学生</span><span class="en">International school families (G9–12), overseas students, domestic dual-track applicants</span></dd>
+            </div>
+            <div class="fact-row">
+              <dt><span class="zh">前置沟通筛选</span><span class="en">Pre-Qualification</span></dt>
+              <dd><span class="zh">引荐前已完成学业背景、时间节点、预算预期及合规边界核对，减少无效沟通</span><span class="en">Academic standing, deadlines, budgets, and compliance verified prior to introduction</span></dd>
+            </div>
+          </dl>
+
+          <div class="proof-strip">
+            <figure>
+              <img src="assets/proof-pte-90.jpg" alt="PTE 90 分满分成绩单" />
+              <figcaption><span class="zh">近期学员 PTE 90 满分实录</span><span class="en">Recent student: PTE 90 / 90</span></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/proof-toefl-110.jpg" alt="新托福 110 分成绩单" />
+              <figcaption><span class="zh">新托福 5.5/6（110/120）</span><span class="en">TOEFL 5.5/6 (110/120)</span></figcaption>
+            </figure>
+            <figure>
+              <img src="assets/proof-feedback-pte.jpg" alt="家长真实反馈（已脱敏）" />
+              <figcaption><span class="zh">脱敏家长课后真实反馈</span><span class="en">Anonymized parent feedback</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Focused Collaboration Verticals -->
+    <section class="band">
+      <div class="wrap chapter-grid">
+        <div class="chapter-label">
+          <h2 class="zh">四大协作板块</h2>
+          <h2 class="en">Collaboration Verticals</h2>
+          <p class="zh">我们不自建重型后端团队，与各方向正规专业团队互补协作。</p>
+          <p class="en">Non-competing upstream studio aligned with specialist delivery teams.</p>
+        </div>
+
+        <div class="ledger">
+          <div class="ledger-row">
+            <h3><span class="zh">海外名校申请、合规科研与求职</span><span class="en">Overseas Admissions, Research &amp; Career</span></h3>
+            <p><span class="zh">面向英、美、加、澳、港、新名校申请团队、正规科研背提项目及海外留学生求职辅导机构。</span><span class="en">University admissions consultancies (UK/US/CA/AU/HK/SG), legitimate research programs, and graduate career practices.</span></p>
+          </div>
+          <div class="ledger-row">
+            <h3><span class="zh">海外学业申诉与签证身份合规</span><span class="en">Academic Appeals &amp; Visa Compliance</span></h3>
+            <p><span class="zh">面向资深挂科申诉与听证会辅导团队、紧急转学顾问及海外持牌移民/教育律师事务所。</span><span class="en">Experienced academic appeal teams, emergency transfer specialists, and licensed immigration/education law firms.</span></p>
+          </div>
+          <div class="ledger-row">
+            <h3><span class="zh">国际艺术、建筑与音乐作品集</span><span class="en">Art, Architecture &amp; Music Portfolios</span></h3>
+            <p><span class="zh">面向深耕伦艺（UAL）、皇艺（RCA）、帕森斯（Parsons）、伯克利（Berklee）等院校的作品集导师团队。</span><span class="en">Portfolio mentorship studios serving applicants to UAL, RCA, Parsons, RISD, Berklee, and leading creative institutions.</span></p>
+          </div>
+          <div class="ledger-row">
+            <h3><span class="zh">国内保研、考博与港澳双轨规划</span><span class="en">Domestic Postgrad &amp; SCI/SSCI Editing</span></h3>
+            <p><span class="zh">面向正规保研、海内外申博及港澳双轨规划团队，以及面向学术发表的正规 SCI / SSCI 英文母语润色机构。</span><span class="en">Domestic postgraduate and PhD advisory teams, HK/Macau pathways, and compliant native English editing for SCI/SSCI manuscripts.</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Intake -->
+    <section class="band band-stone">
+      <div class="wrap chapter-grid">
+        <div class="chapter-label">
+          <h2 class="zh">商务联络</h2>
+          <h2 class="en">Partner Contact</h2>
+          <p class="zh">仅与资质正规、收费透明的团队与持牌律所合作；拒绝代写与违规保分。</p>
+          <p class="en">Reputable institutions and licensed law firms only. Strictly no essay writing or improper guarantees.</p>
+        </div>
+
+        <div>
+          <div class="contact-list">
+            <div class="contact-item">
+              <div><span class="lbl"><span class="zh">渠道专号微信</span><span class="en">Partner WeChat</span></span><strong>visaplan777</strong></div>
+              <button type="button" class="copy-btn" data-copy="visaplan777"><span class="zh">复制</span><span class="en">Copy</span></button>
+            </div>
+            <div class="contact-item">
+              <div><span class="lbl"><span class="zh">商务邮箱</span><span class="en">Business Email</span></span><strong>jimmyvivian0313@gmail.com</strong></div>
+              <button type="button" class="copy-btn" data-copy="jimmyvivian0313@gmail.com"><span class="zh">复制</span><span class="en">Copy</span></button>
+            </div>
+          </div>
+
+          <form class="line-form" id="partnerForm" novalidate>
+            <div class="line-field">
+              <label for="pOrg"><span class="zh">机构或律所名称</span><span class="en">Organization / Law Firm</span></label>
+              <input id="pOrg" type="text" required placeholder="机构或律所全称" />
+            </div>
+            <div class="f-row">
+              <div class="line-field">
+                <label for="pPerson"><span class="zh">对接人姓名与职位</span><span class="en">Contact Name &amp; Role</span></label>
+                <input id="pPerson" type="text" required placeholder="如：王经理 · 商务合作" />
+              </div>
+              <div class="line-field">
+                <label for="pContact"><span class="zh">微信或工作邮箱</span><span class="en">WeChat or Email</span></label>
+                <input id="pContact" type="text" required placeholder="方便联络的微信或邮箱" />
+              </div>
+            </div>
+            <div class="line-field">
+              <label for="pTrack"><span class="zh">主要专业板块</span><span class="en">Primary Practice Area</span></label>
+              <select id="pTrack">
+                <option value="海外名校申请、合规科研与求职">海外名校申请、合规科研与求职 / Admissions &amp; Career</option>
+                <option value="海外学业申诉与签证身份合规">海外学业申诉与签证身份合规 / Appeals &amp; Legal</option>
+                <option value="国际艺术、建筑与音乐作品集">国际艺术、建筑与音乐作品集 / Art &amp; Music Portfolios</option>
+                <option value="国内保研、考博与港澳双轨规划">国内保研、考博与港澳双轨规划 / Postgrad &amp; SCI Editing</option>
+              </select>
+            </div>
+            <div class="line-field">
+              <label for="pNote"><span class="zh">服务范围与合作方式简述（选填）</span><span class="en">Brief Overview (Optional)</span></label>
+              <textarea id="pNote" placeholder="可简述优势方向与对接流程"></textarea>
+            </div>
+            <button type="submit" class="btn-submit" id="partnerSubmitBtn">
+              <span class="zh">提交联络信息</span><span class="en">Submit Inquiry</span>
+            </button>
+            <div class="form-status" id="partnerStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="wordmark" style="font-size:0.84rem;">Tarnbridge</span>
+      <span>WeChat: visaplan777 · jimmyvivian0313@gmail.com</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const FORM_ENDPOINT = ['https://', 'formsubmit.co', '/ajax/', 'jimmyvivian0313@gmail.com'].join('');
+      const body = document.body;
+      const langBtns = document.querySelectorAll('[data-set-lang]');
+
+      function setLang(lang) {
+        const norm = lang === 'en' ? 'en' : 'zh';
+        body.setAttribute('data-lang', norm);
+        document.documentElement.lang = norm === 'en' ? 'en' : 'zh-CN';
+        langBtns.forEach((b) => b.classList.toggle('active', b.dataset.setLang === norm));
+      }
+
+      try {
+        if (new URLSearchParams(window.location.search).get('lang') === 'en') setLang('en');
+      } catch (e) {}
+
+      langBtns.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = btn.dataset.copy;
+          try { await navigator.clipboard.writeText(val); } catch (e) {
+            const ta = document.createElement('textarea');
+            ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+          }
+          const orig = btn.innerHTML;
+          btn.textContent = body.getAttribute('data-lang') === 'en' ? 'Copied' : '已复制';
+          setTimeout(() => { btn.innerHTML = orig; }, 1600);
+        });
+      });
+
+      const form = document.getElementById('partnerForm');
+      const btn = document.getElementById('partnerSubmitBtn');
+      const statusEl = document.getElementById('partnerStatus');
+
+      function showStatus(msg, isError) {
+        statusEl.textContent = msg;
+        statusEl.classList.toggle('is-error', Boolean(isError));
+        statusEl.classList.add('show');
+      }
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const isEn = body.getAttribute('data-lang') === 'en';
+        const org = document.getElementById('pOrg').value.trim();
+        const person = document.getElementById('pPerson').value.trim();
+        const contact = document.getElementById('pContact').value.trim();
+        const track = document.getElementById('pTrack').value;
+        const note = document.getElementById('pNote').value.trim() || '—';
+
+        if (!org || !person || !contact) {
+          showStatus(isEn ? 'Please fill in organization, contact name, and WeChat/email.' : '请填写机构名称、对接人与有效联系方式。', true);
+          return;
+        }
+        if (window.location.protocol === 'file:') {
+          showStatus(
+            isEn
+              ? 'Local preview mode. Once deployed online, submissions go directly to jimmyvivian0313@gmail.com (WeChat: visaplan777).'
+              : '当前为本地预览模式，上线后将自动发送至 jimmyvivian0313@gmail.com；也可直接加微信 visaplan777。',
+            false
+          );
+          return;
+        }
+
+        btn.disabled = true;
+        try {
+          const res = await fetch(FORM_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({
+              _subject: '[Tarnbridge Partner Inquiry] ' + org + ' - ' + track,
+              _template: 'table',
+              _captcha: 'false',
+              机构或律所: org,
+              对接人: person,
+              联系方式: contact,
+              主要板块: track,
+              协作简述: note
+            })
+          });
+          const data = await res.json();
+          if (res.ok && (data.success === true || data.success === 'true')) {
+            showStatus(
+              isEn ? 'Inquiry received. We will reply shortly (WeChat: visaplan777).' : '已收到联络信息，我们将尽快回复（渠道微信：visaplan777）。',
+              false
+            );
+            form.reset();
+          } else {
+            showStatus(isEn ? 'Could not submit. Please email jimmyvivian0313@gmail.com.' : '提交未成功，请直接发邮件至 jimmyvivian0313@gmail.com 或加微信 visaplan777。', true);
+          }
+        } catch (err) {
+          showStatus(isEn ? 'Network error. Please email jimmyvivian0313@gmail.com.' : '网络异常，请稍后重试或直接联系微信 visaplan777。', true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
