@@ -2,24 +2,27 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tarnbridge · 成都独立国际教育与升学咨询工作室</title>
   <meta name="description" content="坐标成都的独立国际教育咨询工作室，主理人毕业于英国埃克塞特大学硕士项目，7-8 年全英一线教学经验，亲授 IGCSE、Digital SAT、雅思托福及海外学术写作，并联合资深专业团队与海外持牌律所协作交付升学与学业支持。" />
   <style>
     :root {
       --paper: #F8F6F1;
+      --paper-soft: #FDFCF9;
       --stone: #EFECE4;
       --ink: #182721;
       --ink-2: #4A554F;
       --ink-3: #7A847E;
       --forest: #173026;
+      --forest-hover: #214335;
       --bronze: #8B6A44;
-      --rule: rgba(24, 39, 33, 0.13);
-      --rule-strong: rgba(24, 39, 33, 0.34);
+      --rule: rgba(24, 39, 33, 0.12);
+      --rule-strong: rgba(24, 39, 33, 0.30);
+      --radius: 6px;
       --serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Iowan Old Style", "Baskerville", Georgia, serif;
       --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", "Microsoft YaHei", sans-serif;
       --max: 1120px;
-      --gutter: clamp(20px, 5vw, 60px);
+      --gutter: clamp(18px, 4.5vw, 56px);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,28 +32,44 @@
       color: var(--ink);
       font-family: var(--sans);
       font-size: 16px;
-      line-height: 1.8;
+      line-height: 1.78;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
-    body { background: var(--paper); color: var(--ink); overflow-x: hidden; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
     img { max-width: 100%; display: block; }
     a { color: inherit; text-decoration: none; }
     button, input, select, textarea { font: inherit; color: inherit; }
     button { background: none; border: none; cursor: pointer; }
-    :focus-visible { outline: 1px solid var(--forest); outline-offset: 3px; }
+    :focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
 
-    .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
 
-    /* Quiet Masthead */
+    /* Masthead */
     .masthead {
-      position: sticky; top: 0; z-index: 40;
+      position: sticky;
+      top: 0;
+      z-index: 40;
       background: rgba(248, 246, 241, 0.94);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--rule);
     }
     .masthead-inner {
-      height: 68px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
     .wordmark {
       font-family: var(--serif);
@@ -59,54 +78,122 @@
       text-transform: uppercase;
       color: var(--forest);
       font-weight: 500;
+      white-space: nowrap;
     }
-    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
     .nav a {
       font-size: 0.85rem;
       color: var(--ink-2);
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       transition: color 0.2s;
+      white-space: nowrap;
     }
     .nav a:hover { color: var(--forest); }
     .nav a.nav-book {
-      color: var(--forest);
-      border-bottom: 1px solid var(--forest);
-      padding-bottom: 2px;
+      padding: 7px 14px;
+      background: var(--forest);
+      color: var(--paper);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+    }
+    .nav a.nav-book:hover {
+      background: var(--forest-hover);
+      color: var(--paper);
     }
 
-    /* Opening Monograph Header (No AI 50/50 split, no 3-stat bar) */
+    /* Mobile Secondary Quick Nav */
+    .mobile-subnav {
+      display: none;
+      border-bottom: 1px solid var(--rule);
+      background: var(--paper);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-subnav::-webkit-scrollbar { display: none; }
+    .mobile-subnav-inner {
+      display: flex;
+      gap: 18px;
+      padding: 10px var(--gutter);
+      white-space: nowrap;
+    }
+    .mobile-subnav a {
+      font-size: 0.8rem;
+      color: var(--ink-2);
+      padding-block: 2px;
+    }
+
+    /* Opening Hero */
     .opening {
-      padding-top: clamp(56px, 9vw, 120px);
-      padding-bottom: clamp(48px, 6vw, 84px);
+      padding-top: clamp(40px, 7vw, 100px);
+      padding-bottom: clamp(44px, 6vw, 80px);
+    }
+    .opening-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      color: var(--bronze);
+      margin-bottom: 14px;
     }
     .opening-top {
       display: grid;
-      grid-template-columns: 1.35fr 0.65fr;
-      gap: clamp(24px, 4vw, 64px);
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(20px, 4vw, 60px);
       align-items: end;
-      margin-bottom: clamp(36px, 5vw, 64px);
+      margin-bottom: clamp(28px, 4.5vw, 52px);
     }
     .opening h1 {
       font-family: var(--serif);
-      font-size: clamp(2.1rem, 4.1vw, 3.55rem);
+      font-size: clamp(2rem, 4vw, 3.45rem);
       font-weight: 400;
       line-height: 1.24;
       letter-spacing: -0.015em;
       color: var(--forest);
     }
     .opening-aside {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--ink-2);
-      line-height: 1.88;
-      padding-bottom: 6px;
+      line-height: 1.85;
     }
-    .opening-aside a {
-      display: inline-block;
-      margin-top: 14px;
-      color: var(--forest);
-      border-bottom: 1px solid var(--forest);
-      padding-bottom: 2px;
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+      margin-top: 20px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      background: var(--forest);
+      color: var(--paper);
+      border-radius: var(--radius);
       font-size: 0.86rem;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--forest-hover); }
+    .btn-link {
+      font-size: 0.85rem;
+      color: var(--forest);
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 2px;
+      transition: border-color 0.2s;
+    }
+    .btn-link:hover { border-color: var(--forest); }
+
+    .opening-figure {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--stone);
+      border: 1px solid var(--rule);
     }
     .opening-photo {
       width: 100%;
@@ -115,146 +202,187 @@
       background: var(--stone);
     }
     .opening-caption {
-      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px 16px;
+      flex-wrap: wrap;
+      padding-top: 12px;
       font-size: 0.78rem;
       color: var(--ink-3);
     }
 
     /* Section Base */
     .band {
-      padding-block: clamp(68px, 8.5vw, 124px);
+      padding-block: clamp(56px, 7.5vw, 112px);
       border-top: 1px solid var(--rule);
     }
     .band-stone { background: var(--stone); }
 
     .chapter-grid {
       display: grid;
-      grid-template-columns: 260px 1fr;
-      gap: clamp(28px, 5vw, 72px);
+      grid-template-columns: 248px 1fr;
+      gap: clamp(24px, 4.5vw, 68px);
       align-items: start;
     }
     .chapter-label {
-      position: sticky; top: 96px;
+      position: sticky;
+      top: 90px;
     }
     .chapter-num {
-      display: block;
+      display: inline-block;
       font-family: var(--serif);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--bronze);
       margin-bottom: 8px;
+      letter-spacing: 0.08em;
     }
     .chapter-label h2 {
       font-family: var(--serif);
-      font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+      font-size: clamp(1.42rem, 2.2vw, 1.88rem);
       font-weight: 400;
       line-height: 1.35;
       color: var(--forest);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .chapter-label p {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--ink-3);
-      line-height: 1.78;
+      line-height: 1.76;
     }
 
-    /* Studio & Principal Essay (Real Trust & Background) */
-    .essay { max-width: 660px; }
+    /* Chapter 1: Studio & Principal */
+    .essay { max-width: 680px; }
     .essay-lead {
       font-family: var(--serif);
-      font-size: clamp(1.22rem, 1.8vw, 1.5rem);
+      font-size: clamp(1.16rem, 1.7vw, 1.46rem);
       line-height: 1.65;
       color: var(--forest);
-      margin-bottom: 26px;
+      margin-bottom: 22px;
     }
     .essay p {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--ink-2);
-      line-height: 1.95;
-      margin-bottom: 18px;
+      line-height: 1.92;
+      margin-bottom: 16px;
     }
     .facts-ledger {
-      margin-top: 34px;
+      margin-top: 28px;
       border-top: 1px solid var(--forest);
+      background: var(--paper-soft);
+      padding-inline: 18px;
+      border-radius: 0 0 var(--radius) var(--radius);
     }
     .fact-row {
       display: grid;
-      grid-template-columns: 140px 1fr;
-      gap: 16px;
+      grid-template-columns: 120px 1fr;
+      gap: 14px;
       padding-block: 14px;
       border-bottom: 1px solid var(--rule);
       font-size: 0.88rem;
     }
+    .fact-row:last-child { border-bottom: none; }
     .fact-row dt { color: var(--ink-3); }
     .fact-row dd { color: var(--ink); }
 
-    /* Process Strip (4 calm columns, no boxes) */
     .process-row {
-      margin-top: 44px;
+      margin-top: 38px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-      padding-top: 28px;
-      border-top: 1px solid var(--rule);
+      gap: 16px;
+    }
+    .process-step {
+      padding: 18px 16px;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
     }
     .process-step span {
       display: block;
       font-family: var(--serif);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--bronze);
       margin-bottom: 6px;
     }
     .process-step h3 {
       font-family: var(--serif);
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 500;
       color: var(--forest);
       margin-bottom: 6px;
     }
     .process-step p {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--ink-2);
-      line-height: 1.72;
+      line-height: 1.7;
     }
 
-    /* Real Proof Documentary Gallery (Curated Print Mounts) */
+    /* Chapter 2: Aligned Documentary Proof Gallery */
     .proof-top {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      margin-bottom: 28px;
-      align-items: start;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+      align-items: stretch;
     }
     .proof-bottom {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .proof-hint {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--ink-3);
+      text-align: center;
     }
     .plate {
+      display: flex;
+      flex-direction: column;
+      background: #FFFFFF;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
       cursor: zoom-in;
+      transition: border-color 0.22s ease, transform 0.22s ease;
+    }
+    .plate:hover {
+      border-color: var(--forest);
+      transform: translateY(-2px);
     }
     .plate-mount {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: #FFFFFF;
       padding: 14px;
-      border: 1px solid var(--rule);
-      transition: border-color 0.25s ease;
+      border-bottom: 1px solid var(--rule);
     }
-    .plate:hover .plate-mount { border-color: var(--forest); }
+    .plate-mount.landscape {
+      height: 224px;
+    }
+    .plate-mount.portrait {
+      aspect-ratio: 9 / 14;
+      padding: 10px;
+    }
     .plate-mount img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: contain;
       display: block;
     }
-    .plate-mount.tall img {
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      object-position: top center;
-    }
     .plate figcaption {
-      padding-top: 10px;
-      font-size: 0.8rem;
-      color: var(--ink-2);
-      line-height: 1.6;
+      padding: 12px 14px 14px;
+      font-size: 0.82rem;
+      color: var(--ink);
+      line-height: 1.55;
+      background: var(--paper-soft);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 4px;
     }
     .plate figcaption span {
       display: block;
@@ -262,19 +390,19 @@
       color: var(--ink-3);
     }
 
-    /* Open Typographic Index (Courses & Advisory) */
+    /* Chapter 3: Direct Teaching */
     .ledger { border-top: 1px solid var(--forest); }
     .ledger-item {
       display: grid;
-      grid-template-columns: 1.1fr 1.5fr;
-      gap: 24px;
-      padding-block: 28px;
+      grid-template-columns: 1.05fr 1.55fr;
+      gap: 22px;
+      padding-block: 24px;
       border-bottom: 1px solid var(--rule);
       align-items: baseline;
     }
     .ledger-item h3 {
       font-family: var(--serif);
-      font-size: 1.2rem;
+      font-size: 1.16rem;
       font-weight: 500;
       color: var(--forest);
       line-height: 1.4;
@@ -283,142 +411,245 @@
       display: block;
       margin-top: 5px;
       font-family: var(--sans);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 400;
       color: var(--bronze);
     }
     .ledger-item p {
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--ink-2);
-      line-height: 1.85;
+      line-height: 1.84;
     }
+    .inline-pick {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--forest);
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 1px;
+    }
+    .inline-pick:hover { border-color: var(--forest); }
 
     .course-photo-strip {
-      margin-top: 34px;
+      margin-top: 32px;
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 28px;
-      align-items: end;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
     }
     .course-photo-strip img {
       width: 100%;
+      height: 100%;
       aspect-ratio: 3 / 2;
       object-fit: cover;
     }
     .course-photo-note {
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: var(--ink-2);
       line-height: 1.85;
-      padding-bottom: 6px;
+      padding: 20px 24px 20px 4px;
     }
 
-    /* Collaborative Advisory Rows (with quiet editorial photos, no SaaS card grid) */
-    .collab-list { border-top: 1px solid var(--forest); }
-    .collab-row {
+    /* Chapter 4: Collaborative Advisory Cards (Uniform Alignment) */
+    .collab-grid {
       display: grid;
-      grid-template-columns: 1fr 220px;
-      gap: 32px;
-      padding-block: 30px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .collab-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .collab-thumb-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--stone);
       border-bottom: 1px solid var(--rule);
-      align-items: center;
-    }
-    .collab-row h3 {
-      font-family: var(--serif);
-      font-size: 1.24rem;
-      font-weight: 500;
-      color: var(--forest);
-      margin-bottom: 10px;
-    }
-    .collab-row p {
-      font-size: 0.92rem;
-      color: var(--ink-2);
-      line-height: 1.86;
-      max-width: 58ch;
-    }
-    .collab-row small {
-      display: block;
-      margin-top: 10px;
-      font-size: 0.78rem;
-      color: var(--ink-3);
     }
     .collab-thumb {
       width: 100%;
-      aspect-ratio: 3 / 2;
+      height: 100%;
       object-fit: cover;
-      background: var(--stone);
+      transition: transform 0.35s ease;
+    }
+    .collab-card:hover .collab-thumb { transform: scale(1.02); }
+    .collab-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .collab-body h3 {
+      font-family: var(--serif);
+      font-size: 1.14rem;
+      font-weight: 500;
+      color: var(--forest);
+      line-height: 1.4;
+    }
+    .collab-body p {
+      font-size: 0.88rem;
+      color: var(--ink-2);
+      line-height: 1.8;
+      flex: 1;
+    }
+    .collab-foot {
+      padding-top: 10px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .collab-foot small {
+      font-size: 0.75rem;
+      color: var(--ink-3);
+    }
+    .collab-cta {
+      font-size: 0.78rem;
+      color: var(--forest);
+      font-weight: 500;
+      white-space: nowrap;
     }
 
-    /* Underline Appointment Form (Bespoke Paper Sheet Style) */
-    .consult-wrap { max-width: 680px; }
-    .consult-intro {
-      font-size: 0.94rem;
+    /* Chapter 5: Upgraded Inbound Assessment Form */
+    .consult-wrap { max-width: 700px; }
+    .hook-banner {
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--forest);
+      border-radius: var(--radius);
+      font-size: 0.88rem;
       color: var(--ink-2);
-      line-height: 1.88;
-      margin-bottom: 32px;
+      line-height: 1.75;
+    }
+    .hook-banner strong {
+      color: var(--forest);
+      font-weight: 600;
     }
     .wx-bar {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-      padding-block: 18px;
-      border-top: 1px solid var(--forest);
-      border-bottom: 1px solid var(--rule);
-      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      flex-wrap: wrap;
+      padding: 16px 18px;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      margin-bottom: 28px;
     }
-    .wx-bar .wx-lbl { font-size: 0.82rem; color: var(--ink-3); }
+    .wx-bar .wx-lbl {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--ink-3);
+    }
     .wx-bar .wx-val {
       font-family: var(--serif);
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       color: var(--forest);
-      margin-left: 10px;
+      letter-spacing: 0.02em;
     }
     .wx-copy {
+      padding: 8px 16px;
+      border: 1px solid var(--forest);
+      border-radius: var(--radius);
       font-size: 0.8rem;
-      color: var(--ink-2);
-      border-bottom: 1px solid var(--rule-strong);
-      padding-bottom: 1px;
+      color: var(--forest);
+      transition: background 0.2s, color 0.2s;
     }
-    .wx-copy:hover { color: var(--forest); border-color: var(--forest); }
+    .wx-copy:hover {
+      background: var(--forest);
+      color: var(--paper);
+    }
 
-    .line-form .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .line-field { margin-bottom: 24px; }
+    .line-form {
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: clamp(20px, 3vw, 30px);
+    }
+    .line-form .f-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .line-field { margin-bottom: 18px; }
     .line-field label {
       display: block;
       font-size: 0.8rem;
-      color: var(--ink-3);
+      color: var(--ink-2);
       margin-bottom: 6px;
+      font-weight: 500;
     }
-    .line-field input, .line-field select, .line-field textarea {
+    .line-field label .req { color: var(--bronze); margin-left: 2px; }
+    .line-field input,
+    .line-field select,
+    .line-field textarea {
       width: 100%;
-      padding: 10px 0;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--rule-strong);
-      font-size: 0.95rem;
+      padding: 11px 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius);
+      font-size: 0.92rem;
       color: var(--ink);
-      border-radius: 0;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
     }
-    .line-field input:focus, .line-field select:focus, .line-field textarea:focus {
+    .line-field select {
+      background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%),
+        linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      padding-right: 32px;
+    }
+    .line-field input:focus,
+    .line-field select:focus,
+    .line-field textarea:focus {
       outline: none;
-      border-bottom-color: var(--forest);
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(23, 48, 38, 0.08);
     }
-    .line-field textarea { min-height: 82px; resize: vertical; line-height: 1.75; }
+    .line-field textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.7;
+    }
 
     .form-foot {
-      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 20px;
+      flex-wrap: wrap;
+      margin-top: 6px;
     }
     .btn-submit {
-      padding: 13px 32px;
+      padding: 12px 28px;
       background: var(--forest);
       color: var(--paper);
-      font-size: 0.88rem;
-      letter-spacing: 0.06em;
-      transition: opacity 0.2s;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, opacity 0.2s;
     }
-    .btn-submit:hover { opacity: 0.88; }
-    .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-submit:hover { background: var(--forest-hover); }
+    .btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
     .compliance-small {
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       color: var(--ink-3);
       max-width: 38ch;
       line-height: 1.65;
@@ -426,62 +657,167 @@
 
     .form-status {
       display: none;
-      margin-top: 22px;
+      margin-top: 18px;
       padding: 14px 16px;
-      border-left: 2px solid var(--forest);
-      background: rgba(23, 48, 38, 0.04);
+      border-left: 3px solid var(--forest);
+      background: rgba(23, 48, 38, 0.05);
+      border-radius: 4px;
       font-size: 0.86rem;
       color: var(--ink-2);
       line-height: 1.72;
     }
     .form-status.show { display: block; }
-    .form-status.is-error { border-left-color: #9A3412; color: #7C2D12; }
+    .form-status.is-error {
+      border-left-color: #9A3412;
+      background: rgba(154, 52, 18, 0.06);
+      color: #7C2D12;
+    }
 
     /* Footer */
     .footer {
       border-top: 1px solid var(--rule);
-      padding-block: 38px;
+      padding-block: 34px;
       font-size: 0.8rem;
       color: var(--ink-3);
     }
     .footer-inner {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px 24px;
     }
 
-    /* Simple Lightbox for Inspecting Score Sheets */
+    /* Mobile Sticky Bottom Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(253, 252, 249, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--rule);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      gap: 10px;
+    }
+    .mobile-bar button,
+    .mobile-bar a {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      border-radius: var(--radius);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    .mobile-bar .mb-wx {
+      border: 1px solid var(--forest);
+      color: var(--forest);
+      background: #FFFFFF;
+    }
+    .mobile-bar .mb-cta {
+      background: var(--forest);
+      color: var(--paper);
+    }
+
+    /* Lightbox */
     .lightbox {
       display: none;
-      position: fixed; inset: 0; z-index: 80;
-      background: rgba(18, 28, 24, 0.86);
-      padding: 24px;
-      align-items: center; justify-content: center;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(18, 28, 24, 0.9);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
       cursor: zoom-out;
     }
     .lightbox.open { display: flex; }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
     .lightbox img {
-      max-width: min(92vw, 880px);
-      max-height: 88vh;
+      max-width: min(94vw, 880px);
+      max-height: 86vh;
       object-fit: contain;
-      background: #fff;
-      padding: 8px;
+      background: #FFFFFF;
+      padding: 6px;
+      border-radius: 4px;
     }
 
     @media (max-width: 960px) {
-      .opening-top, .chapter-grid, .proof-top, .course-photo-strip, .collab-row {
+      .opening-top,
+      .chapter-grid,
+      .course-photo-strip {
         grid-template-columns: 1fr;
       }
-      .chapter-label { position: static; margin-bottom: 12px; }
+      .chapter-label {
+        position: static;
+        margin-bottom: 8px;
+      }
       .process-row { grid-template-columns: repeat(2, 1fr); }
-      .collab-thumb { max-width: 340px; }
+      .course-photo-note { padding: 18px 20px 22px; }
     }
+
     @media (max-width: 680px) {
-      .nav { gap: 16px; }
+      body { padding-bottom: 72px; }
+      .masthead-inner { height: 56px; }
+      .nav { gap: 12px; }
       .nav a:not(.nav-book) { display: none; }
-      .proof-bottom, .ledger-item, .process-row, .line-form .f-row, .fact-row {
-        grid-template-columns: 1fr;
-        gap: 6px;
-      }
+      .mobile-subnav { display: block; }
+      .mobile-bar { display: flex; }
+
+      .opening { padding-top: 28px; padding-bottom: 36px; }
+      .opening h1 { font-size: 1.88rem; }
       .opening-photo { aspect-ratio: 4 / 3; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn-primary { width: 100%; padding: 13px 20px; }
+      .btn-link { text-align: center; border-bottom: none; padding-block: 4px; }
+
+      .band { padding-block: 46px; }
+      .fact-row { grid-template-columns: 1fr; gap: 4px; }
+      .process-row { grid-template-columns: 1fr; gap: 12px; }
+
+      /* Mobile Proof Gallery: aligned & swipeable */
+      .proof-top { grid-template-columns: 1fr; gap: 14px; }
+      .plate-mount.landscape { height: 184px; padding: 12px; }
+
+      .proof-bottom {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 12px;
+        padding-bottom: 6px;
+        margin-inline: calc(var(--gutter) * -1);
+        padding-inline: var(--gutter);
+      }
+      .proof-bottom::-webkit-scrollbar { display: none; }
+      .proof-bottom .plate {
+        flex: 0 0 78%;
+        scroll-snap-align: start;
+      }
+      .proof-hint { display: block; }
+
+      .ledger-item { grid-template-columns: 1fr; gap: 8px; padding-block: 20px; }
+      .collab-grid { grid-template-columns: 1fr; gap: 16px; }
+      .line-form .f-row { grid-template-columns: 1fr; gap: 0; }
+      .btn-submit { width: 100%; padding: 13px 20px; }
     }
   </style>
 </head>
@@ -495,24 +831,38 @@
         <a href="#proof">教学实证</a>
         <a href="#teaching">亲授课程</a>
         <a href="#advisory">升学协作</a>
-        <a href="#consult" class="nav-book">预约咨询</a>
+        <a href="#consult" class="nav-book">免费评估</a>
       </nav>
     </div>
+    <nav class="mobile-subnav" aria-label="快捷导航">
+      <div class="mobile-subnav-inner">
+        <a href="#about">工作室背景</a>
+        <a href="#proof">真实出分</a>
+        <a href="#teaching">主理人亲授</a>
+        <a href="#advisory">升学协作</a>
+        <a href="#consult">在线评估单</a>
+      </div>
+    </nav>
   </header>
 
   <main id="top">
     <!-- Opening -->
     <section class="opening">
       <div class="wrap">
+        <span class="opening-kicker">CHENGDU · INDEPENDENT EDUCATION STUDIO</span>
         <div class="opening-top">
           <h1>把核心课程教透，<br />把升学路径走稳。</h1>
           <div class="opening-aside">
             坐标成都的独立国际教育咨询工作室。核心国际课程与标化提分由主理人亲自授课，海外升学、学业申诉与艺术规划联合各领域资深专业团队及海外持牌律所协作交付。
-            <br />
-            <a href="#consult">预约一对一初步评估 →</a>
+            <div class="hero-actions">
+              <a href="#consult" class="btn-primary">1 分钟提交初步评估 →</a>
+              <a href="#proof" class="btn-link">先看近期真实出分</a>
+            </div>
           </div>
         </div>
-        <img class="opening-photo" src="assets/hero.jpg" alt="Tarnbridge 成都独立国际教育咨询工作室" />
+        <div class="opening-figure">
+          <img class="opening-photo" src="assets/hero.jpg" data-asset="assets/hero.jpg" alt="Tarnbridge 成都独立国际教育咨询工作室" />
+        </div>
         <div class="opening-caption">
           <span>Tarnbridge · 成都独立教育咨询工作室</span>
           <span>英国埃克塞特大学硕士主理 · 7–8 年全英一线教学 · 累计服务 500+ 家庭</span>
@@ -520,11 +870,11 @@
       </div>
     </section>
 
-    <!-- Chapter 1: About Studio & Principal (Credibility for BOTH parents & partners) -->
+    <!-- Chapter 1: About Studio & Principal -->
     <section id="about" class="band">
       <div class="wrap chapter-grid">
         <div class="chapter-label">
-          <span class="chapter-num">一</span>
+          <span class="chapter-num">一 · STUDIO</span>
           <h2>工作室与主理人</h2>
           <p>真实的一线教学沉淀，是我们所有判断与建议的起点。</p>
         </div>
@@ -538,7 +888,7 @@
               主理人 Jimmy 毕业于英国埃克塞特大学（University of Exeter）硕士项目，常驻成都，拥有 7 至 8 年全英一线国际课程与海外标化教学经验，累计辅导超过 500 位国际学校学生及海外在读留学生。
             </p>
             <p>
-              过去几年里，许多家庭在完成语言或国际课程提分后，会继续面临选校申请、作品集打磨、海外在读学业预警或国内双轨升学等专业问题。我们的做法很明确：核心语言与国际课程由主理团队亲自评估授课；更细分的申请、申诉、艺术及法律合规板块，则联合各领域长期共事的资深专业团队与海外持牌律所协作交付，由主理人协助把关前期沟通与进度。
+              核心语言与国际课程由主理团队亲自评估授课；更细分的名校申请、挂科申诉、艺术作品集及海外法律合规板块，则联合各领域长期共事的资深专业团队与海外持牌律所协作交付，由主理人把关前期沟通与进度。
             </p>
 
             <dl class="facts-ledger">
@@ -548,7 +898,7 @@
               </div>
               <div class="fact-row">
                 <dt>教学资历</dt>
-                <dd>7–8 年一线全英国际课程与标化教学，累计辅导 500+ 留学生与国际学校家庭</dd>
+                <dd>7–8 年一线全英国际课程与标化教学，累计辅导 500+ 家庭</dd>
               </div>
               <div class="fact-row">
                 <dt>常驻与授课</dt>
@@ -556,7 +906,7 @@
               </div>
               <div class="fact-row">
                 <dt>合规底线</dt>
-                <dd>严守学术诚信与家庭隐私，明确不承接任何形式的论文代写、作业代做或违规保分</dd>
+                <dd>严守学术诚信与家庭隐私，不承接任何形式的论文代写、作业代做或违规保分</dd>
               </div>
             </dl>
           </div>
@@ -575,7 +925,7 @@
             <div class="process-step">
               <span>03</span>
               <h3>亲授与阶段复盘</h3>
-              <p>核心课程全程 1 对 1 亲授，配合逐篇精批与模考复盘，让家长清楚每阶段进展。</p>
+              <p>核心课程全程 1 对 1 亲授，配合逐篇精批与模考复盘，家长随时清楚进度。</p>
             </div>
             <div class="process-step">
               <span>04</span>
@@ -587,30 +937,30 @@
       </div>
     </section>
 
-    <!-- Chapter 2: Real Documentary Proof -->
+    <!-- Chapter 2: Real Documentary Proof (Aligned & Unclipped) -->
     <section id="proof" class="band band-stone">
       <div class="wrap chapter-grid">
         <div class="chapter-label">
-          <span class="chapter-num">二</span>
+          <span class="chapter-num">二 · PROOF</span>
           <h2>近期真实出分与反馈</h2>
-          <p>所有记录均已对学生姓名及个人隐私做脱敏处理。点击图片可放大查看原件细节。</p>
+          <p>所有记录均已对学生姓名及个人隐私做脱敏处理。点击任意图片可放大查看原件。</p>
         </div>
 
         <div>
           <div class="proof-top">
             <figure class="plate" data-zoom="assets/proof-pte-90.jpg">
-              <div class="plate-mount">
-                <img src="assets/proof-pte-90.jpg" alt="PTE 90 分满分成绩单（阅读 90、写作 90）" />
+              <div class="plate-mount landscape">
+                <img src="assets/proof-pte-90.jpg" data-asset="assets/proof-pte-90.jpg" alt="PTE 90 分满分成绩单（阅读 90、写作 90）" />
               </div>
               <figcaption>
                 PTE 总分 90（满分）· 阅读 90 / 写作 90 / 听力 86 / 口语 84
-                <span>语言标化 1 对 1 指导实录</span>
+                <span>语言标化 1 对 1 指导实录 · 点击放大</span>
               </figcaption>
             </figure>
 
             <figure class="plate" data-zoom="assets/proof-feedback-pte.jpg">
-              <div class="plate-mount">
-                <img src="assets/proof-feedback-pte.jpg" alt="家长对 Jimmy 老师 PTE 指导的真实微信反馈" />
+              <div class="plate-mount landscape">
+                <img src="assets/proof-feedback-pte.jpg" data-asset="assets/proof-feedback-pte.jpg" alt="家长对 Jimmy 老师 PTE 指导的真实微信反馈" />
               </div>
               <figcaption>
                 家长课后真实反馈（姓名与头像已脱敏）
@@ -621,8 +971,8 @@
 
           <div class="proof-bottom">
             <figure class="plate" data-zoom="assets/proof-toefl-110.jpg">
-              <div class="plate-mount tall">
-                <img src="assets/proof-toefl-110.jpg" alt="新托福 5.5/6（110/120），阅读 6.0、听力 6.0" />
+              <div class="plate-mount portrait">
+                <img src="assets/proof-toefl-110.jpg" data-asset="assets/proof-toefl-110.jpg" alt="新托福 5.5/6（110/120），阅读 6.0、听力 6.0" />
               </div>
               <figcaption>
                 新托福 5.5 / 6（折合 110 / 120）
@@ -631,8 +981,8 @@
             </figure>
 
             <figure class="plate" data-zoom="assets/proof-toefl-100a.jpg">
-              <div class="plate-mount tall">
-                <img src="assets/proof-toefl-100a.jpg" alt="新托福 5.0/6（100/120），阅读 6.0、听力 6.0" />
+              <div class="plate-mount portrait">
+                <img src="assets/proof-toefl-100a.jpg" data-asset="assets/proof-toefl-100a.jpg" alt="新托福 5.0/6（100/120），阅读 6.0、听力 6.0" />
               </div>
               <figcaption>
                 新托福 5.0 / 6（折合 100 / 120）
@@ -641,8 +991,8 @@
             </figure>
 
             <figure class="plate" data-zoom="assets/proof-toefl-100b.jpg">
-              <div class="plate-mount tall">
-                <img src="assets/proof-toefl-100b.jpg" alt="新托福 5.0/6（100/120），阅读 5.5、听力 5.0" />
+              <div class="plate-mount portrait">
+                <img src="assets/proof-toefl-100b.jpg" data-asset="assets/proof-toefl-100b.jpg" alt="新托福 5.0/6（100/120），阅读 5.5、听力 5.0" />
               </div>
               <figcaption>
                 新托福 5.0 / 6（折合 100 / 120）
@@ -650,6 +1000,7 @@
               </figcaption>
             </figure>
           </div>
+          <p class="proof-hint">← 左右滑动查看全部成绩单 · 点击图片可放大 →</p>
         </div>
       </div>
     </section>
@@ -658,7 +1009,7 @@
     <section id="teaching" class="band">
       <div class="wrap chapter-grid">
         <div class="chapter-label">
-          <span class="chapter-num">三</span>
+          <span class="chapter-num">三 · TEACHING</span>
           <h2>主理人亲授课程</h2>
           <p>配备自有完整课件体系与官方真题资料库，按学生实际水平 1 对 1 授课。</p>
         </div>
@@ -670,7 +1021,10 @@
                 IGCSE 国际课程
                 <span class="ledger-sub">EFL 0500 / ESL / World Literature</span>
               </h3>
-              <p>紧扣剑桥官方考纲与评分细则，系统训练非虚构精读、摘要归纳、文学修辞分析与议论文结构，帮助国际学校 9–10 年级学生夯实全英读写基础、稳步冲刺高分档位。</p>
+              <div>
+                <p>紧扣剑桥官方考纲与评分细则，系统训练非虚构精读、摘要归纳、文学修辞分析与议论文结构，帮助国际学校 9–10 年级学生夯实全英读写基础、稳步冲刺高分档位。</p>
+                <a href="#consult" class="inline-pick" data-pick-topic="IGCSE 核心课程（EFL 0500 / ESL / 文学）">评估 IGCSE 水平 →</a>
+              </div>
             </article>
 
             <article class="ledger-item">
@@ -678,15 +1032,21 @@
                 Digital SAT 阅读与语法
                 <span class="ledger-sub">机考自适应逻辑与文本证据</span>
               </h3>
-              <p>围绕机考短文本推理、逻辑漏洞辨析、修辞综合及标准英语语法规则做针对性拆解，配合官方真题模考逐题复盘，帮助卡在瓶颈期的学生建立清晰解题思路。</p>
+              <div>
+                <p>围绕机考短文本推理、逻辑漏洞辨析、修辞综合及标准英语语法规则做针对性拆解，配合官方真题模考逐题复盘，帮助卡在瓶颈期的学生建立清晰解题思路。</p>
+                <a href="#consult" class="inline-pick" data-pick-topic="Digital SAT 阅读与语法">评估 SAT 提分空间 →</a>
+              </div>
             </article>
 
             <article class="ledger-item">
               <h3>
-                雅思 / 托福口语与写作
-                <span class="ledger-sub">输出项专项精批与实战模考</span>
+                雅思 / 托福 / PTE 输出项精批
+                <span class="ledger-sub">口语与写作专项提分与实战模考</span>
               </h3>
-              <p>针对中国学生最容易失分的口语与写作单项，摒弃僵硬模板与盲目堆词，从审题精准度、论证展开、自然语流与地道句式入手，逐篇精批并持续追踪提分曲线。</p>
+              <div>
+                <p>针对中国学生最容易失分的口语与写作单项，摒弃僵硬模板与盲目堆词，从审题精准度、论证展开、自然语流与地道句式入手，逐篇精批并持续追踪提分曲线。</p>
+                <a href="#consult" class="inline-pick" data-pick-topic="雅思 / 托福 / PTE 口语与写作">预约语言诊断 →</a>
+              </div>
             </article>
 
             <article class="ledger-item">
@@ -694,12 +1054,15 @@
                 海外大学全英学术写作与适应课
                 <span class="ledger-sub">Academic Writing &amp; Research Skills</span>
               </h3>
-              <p>面向即将出国及海外本科、硕士在读生，系统讲授英文文献检索、批判性阅读、Academic Essay 论证结构、APA / Harvard 引用规范及海外高校学术诚信红线。</p>
+              <div>
+                <p>面向即将出国及海外本科、硕士在读生，系统讲授英文文献检索、批判性阅读、Academic Essay 论证结构、APA / Harvard 引用规范及海外高校学术诚信红线。</p>
+                <a href="#consult" class="inline-pick" data-pick-topic="海外大学全英学术写作与适应课">咨询学术写作课程 →</a>
+              </div>
             </article>
           </div>
 
           <div class="course-photo-strip">
-            <img src="assets/case-teaching.jpg" alt="全英国际课程讲义与写作精批" />
+            <img src="assets/case-teaching.jpg" data-asset="assets/case-teaching.jpg" alt="全英国际课程讲义与写作精批" />
             <div class="course-photo-note">
               每一门亲授课程均沉淀了自有分单元讲义、官方评分标准拆解与课后批注复盘表。开课前会先基于学生近期写作或真题表现做客观评估，再商定合理课时。
             </div>
@@ -708,72 +1071,92 @@
       </div>
     </section>
 
-    <!-- Chapter 4: Four Focused Collaborative Tracks -->
+    <!-- Chapter 4: Four Focused Collaborative Tracks (2x2 Balanced Cards) -->
     <section id="advisory" class="band band-stone">
       <div class="wrap chapter-grid">
         <div class="chapter-label">
-          <span class="chapter-num">四</span>
+          <span class="chapter-num">四 · ADVISORY</span>
           <h2>核心规划与协作板块</h2>
           <p>聚焦四类高价值专项需求，联合各领域资深专业团队与海外持牌律所协作交付。</p>
         </div>
 
-        <div class="collab-list">
-          <article class="collab-row">
-            <div>
-              <h3>海外名校申请、合规科研与海外求职规划</h3>
-              <p>覆盖英国、美国、加拿大、澳大利亚、中国香港与新加坡主流院校。结合学生学术基础、均分趋势与职业方向，协作制定选校梯度、正规学术科研背景提升及海外实习求职准备。</p>
-              <small>面向国际高中、海内外本科生及研究生申请群体</small>
+        <div class="collab-grid">
+          <article class="collab-card">
+            <div class="collab-thumb-wrap">
+              <img class="collab-thumb" src="assets/case-teaching.jpg" data-asset="assets/case-teaching.jpg" alt="海外名校申请与科研求职规划" style="object-position: center 65%;" />
             </div>
-            <img class="collab-thumb" src="assets/hero.jpg" alt="海外名校申请与科研求职规划" />
+            <div class="collab-body">
+              <h3>海外名校申请、合规科研与求职</h3>
+              <p>覆盖英、美、加、澳、港、新主流院校。结合学生学术基础、均分趋势与职业方向，协作制定选校梯度、正规学术科研背景提升及北美科技大厂求职准备。</p>
+              <div class="collab-foot">
+                <small>国际高中 · 海内外本硕申请与求职</small>
+                <a href="#consult" class="collab-cta" data-pick-topic="海外名校申请、合规科研与海外求职规划">获取定位 →</a>
+              </div>
+            </div>
           </article>
 
-          <article class="collab-row">
-            <div>
+          <article class="collab-card">
+            <div class="collab-thumb-wrap">
+              <img class="collab-thumb" src="assets/case-appeals.jpg" data-asset="assets/case-appeals.jpg" alt="海外学业危机与身份合规支持" />
+            </div>
+            <div class="collab-body">
               <h3>海外学业危机与身份合规支持</h3>
-              <p>针对海外在读期间突发挂科、学术不端听证会、停学劝退及签证身份风险，第一时间协助梳理校规与时间线，并联合对应国家资深申诉顾问与海外持牌律所协作处理，制定稳妥应对与紧急转学预案。</p>
-              <small>挂科申诉 · 听证会应对 · 紧急转学 · 联合海外持牌律所</small>
+              <p>针对海外在读突发挂科、学术不端/AI 听证会、停学劝退及签证身份风险，48 小时黄金窗口内协助梳理校规与时间线，联合资深申诉顾问与海外持牌律所稳妥应对。</p>
+              <div class="collab-foot">
+                <small>挂科申诉 · 听证会 · 紧急转学</small>
+                <a href="#consult" class="collab-cta" data-pick-topic="海外学业危机与身份合规支持">紧急评估 →</a>
+              </div>
             </div>
-            <img class="collab-thumb" src="assets/case-appeals.jpg" alt="海外学业危机与身份合规支持" />
           </article>
 
-          <article class="collab-row">
-            <div>
-              <h3>国际艺术、建筑与音乐作品集规划</h3>
-              <p>面向伦敦艺术大学（UAL）、皇家艺术学院（RCA）、帕森斯设计学院（Parsons）、伯克利音乐学院（Berklee）等海外顶尖专业院校，由对应学科一线海归导师团队指导项目构思、实验过程与作品集呈现。</p>
-              <small>纯艺 · 视觉传达 · 服装 · 交互 · 建筑景观 · 现代音乐</small>
+          <article class="collab-card">
+            <div class="collab-thumb-wrap">
+              <img class="collab-thumb" src="assets/case-art.jpg" data-asset="assets/case-art.jpg" alt="国际艺术、建筑与音乐作品集规划" />
             </div>
-            <img class="collab-thumb" src="assets/case-art.jpg" alt="国际艺术、建筑与音乐作品集规划" />
+            <div class="collab-body">
+              <h3>国际艺术、建筑与音乐作品集</h3>
+              <p>面向伦艺（UAL）、皇艺（RCA）、帕森斯（Parsons）、伯克利音乐学院（Berklee）等海外顶尖专业院校，由对应学科一线海归导师团队指导作品集项目与申请。</p>
+              <div class="collab-foot">
+                <small>纯艺 · 视觉 · 服装 · 交互 · 建筑 · 音乐</small>
+                <a href="#consult" class="collab-cta" data-pick-topic="国际艺术、建筑与音乐作品集规划">评估作品集 →</a>
+              </div>
+            </div>
           </article>
 
-          <article class="collab-row">
-            <div>
-              <h3>国内保研、考博与港澳双轨规划</h3>
-              <p>面向国内高校在读生与科研申请者，统筹国内保研复试准备、海内外博士套磁与申请、港澳地区双轨规划，并支持面向国际学术发表的正规 SCI / SSCI 英文母语润色。</p>
-              <small>所有学术语言润色仅限语法与英文表达优化，严守学术规范</small>
+          <article class="collab-card">
+            <div class="collab-thumb-wrap">
+              <img class="collab-thumb" src="assets/case-domestic.jpg" data-asset="assets/case-domestic.jpg" alt="国内保研、考博与港澳双轨规划" />
             </div>
-            <img class="collab-thumb" src="assets/case-domestic.jpg" alt="国内保研、考博与港澳双轨规划" />
+            <div class="collab-body">
+              <h3>国内保研、考博与港澳双轨</h3>
+              <p>面向国内高校在读生与科研申请者，统筹国内保研复试准备、保研+港新/英澳双轨兜底、海内外申博规划，并支持面向国际发表的正规 SCI / SSCI 英文母语润色。</p>
+              <div class="collab-foot">
+                <small>仅限合规语法润色 · 严守学术规范</small>
+                <a href="#consult" class="collab-cta" data-pick-topic="国内保研、考博与港澳双轨规划">规划双轨 →</a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 5: Minimalist Appointment Sheet -->
+    <!-- Chapter 5: Upgraded Inbound Assessment Sheet -->
     <section id="consult" class="band">
       <div class="wrap chapter-grid">
         <div class="chapter-label">
-          <span class="chapter-num">五</span>
-          <h2>预约咨询</h2>
-          <p>留下学生的基本情况与时间节点，我们通常会在 24 小时内回复。</p>
+          <span class="chapter-num">五 · INQUIRY</span>
+          <h2>1 分钟免费初步评估</h2>
+          <p>留下学生的核心背景与时间节点，我们会在 24 小时内给出客观评估建议。</p>
         </div>
 
         <div class="consult-wrap">
-          <p class="consult-intro">
-            无论是国际课程与语言提分评估，还是海外升学与学业紧急事务，您都可以先填写下方简短预约单，或直接添加主理团队教学微信沟通。
-          </p>
+          <div class="hook-banner">
+            <strong>填写下方简短评估单</strong>，除了 1 对 1 初步诊断建议外，我们还会按你的方向免费发送对应参考资料（含避坑清单 / 近期真实报价区间 / 时间线规划表）。
+          </div>
 
           <div class="wx-bar">
             <div>
-              <span class="wx-lbl">教学与咨询微信号</span>
+              <span class="wx-lbl">急单或更习惯直接沟通，可添加主理团队微信号</span>
               <strong class="wx-val">blocksxxxx7</strong>
             </div>
             <button type="button" class="wx-copy" id="copyWxBtn" data-copy="blocksxxxx7">复制微信号</button>
@@ -781,16 +1164,16 @@
 
           <form class="line-form" id="consultForm" novalidate>
             <div class="line-field">
-              <label for="cTopic">咨询方向</label>
+              <label for="cTopic">咨询方向<span class="req">*</span></label>
               <select id="cTopic" name="topic">
                 <option value="IGCSE 核心课程（EFL 0500 / ESL / 文学）">IGCSE 核心课程（EFL 0500 / ESL / 文学）</option>
                 <option value="Digital SAT 阅读与语法">Digital SAT 阅读与语法</option>
-                <option value="雅思 / 托福口语与写作">雅思 / 托福口语与写作</option>
+                <option value="雅思 / 托福 / PTE 口语与写作">雅思 / 托福 / PTE 口语与写作</option>
                 <option value="海外大学全英学术写作与适应课">海外大学全英学术写作与适应课</option>
                 <option value="海外名校申请、合规科研与海外求职规划">海外名校申请、合规科研与海外求职规划</option>
-                <option value="海外学业危机与身份合规支持">海外学业危机与身份合规支持</option>
+                <option value="海外学业危机与身份合规支持">海外学业危机与身份合规支持（挂科/听证会急救）</option>
                 <option value="国际艺术、建筑与音乐作品集规划">国际艺术、建筑与音乐作品集规划</option>
-                <option value="国内保研、考博与港澳双轨规划">国内保研、考博与港澳双轨规划</option>
+                <option value="国内保研、考博与港澳双轨规划">国内保研、考博与港澳双轨规划 / SCI 润色</option>
               </select>
             </div>
 
@@ -806,30 +1189,41 @@
                 </select>
               </div>
               <div class="line-field">
-                <label for="cTimeline">期望考试或申请节点</label>
-                <input id="cTimeline" type="text" placeholder="如：2027 秋季入学 / 三个月后考试" />
+                <label for="cSchool">目前学校与专业 / 课程体系</label>
+                <input id="cSchool" type="text" placeholder="如：成都七中国际部 / 双非大三计算机" />
               </div>
             </div>
 
             <div class="f-row">
               <div class="line-field">
-                <label for="cName">您的称呼</label>
+                <label for="cScore">当前成绩 / 均分 / 语言现状</label>
+                <input id="cScore" type="text" placeholder="如：均分 85 / 雅思 6.0 / 刚收到学校邮件" />
+              </div>
+              <div class="line-field">
+                <label for="cTimeline">期望节点或 DDL</label>
+                <input id="cTimeline" type="text" placeholder="如：2027 秋季入学 / 三个月后考试 / 本周五截止" />
+              </div>
+            </div>
+
+            <div class="f-row">
+              <div class="line-field">
+                <label for="cName">您的称呼<span class="req">*</span></label>
                 <input id="cName" type="text" required placeholder="如：陈女士 / Alex" />
               </div>
               <div class="line-field">
-                <label for="cContact">微信号或联系电话</label>
+                <label for="cContact">微信号或联系电话<span class="req">*</span></label>
                 <input id="cContact" type="text" required placeholder="方便联系的微信或手机号" />
               </div>
             </div>
 
             <div class="line-field">
-              <label for="cNote">简要情况说明（选填）</label>
-              <textarea id="cNote" placeholder="可简单说明目前的成绩基础、目标学校或遇到的具体问题"></textarea>
+              <label for="cNote">目标院校 / 预算预期或具体问题（选填）</label>
+              <textarea id="cNote" placeholder="可简要说明目标国家与学校、大致预算区间或目前最卡壳的问题"></textarea>
             </div>
 
             <div class="form-foot">
-              <button type="submit" class="btn-submit" id="consultSubmitBtn">提交预约</button>
-              <p class="compliance-small">严格保护学生与家庭隐私，不公开任何合作机构与学员信息，不承接论文代写或违规保分。</p>
+              <button type="submit" class="btn-submit" id="consultSubmitBtn">提交免费评估</button>
+              <p class="compliance-small">严格保护学生与家庭隐私，绝不公开学员信息，不承接论文代写或违规保分。</p>
             </div>
 
             <div class="form-status" id="consultStatus" role="status" aria-live="polite"></div>
@@ -847,44 +1241,95 @@
     </div>
   </footer>
 
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-bar" aria-label="快捷操作">
+    <button type="button" class="mb-wx" id="mobileCopyWxBtn" data-copy="blocksxxxx7">复制微信号</button>
+    <a href="#consult" class="mb-cta">1 分钟免费评估</a>
+  </div>
+
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭放大预览">×</button>
     <img id="lightboxImg" src="" alt="放大查看" />
   </div>
 
   <script>
     (function () {
+      const REMOTE_BASE = 'https://jimmybillie.github.io/tarnbridge-advisory/';
       const FORM_ENDPOINT = ['https://', 'formsubmit.co', '/ajax/', 'jimmyvivian0313@gmail.com'].join('');
+
+      // Bulletproof image loader: works on GitHub Pages, local file://, AND sandboxed IDE preview panes
+      function resolveFallback(relPath) {
+        if (!relPath || /^https?:\/\//i.test(relPath)) return relPath;
+        return REMOTE_BASE + relPath.replace(/^\.?\//, '');
+      }
+
+      const isSandboxedPreview = /^(about|blob|data):$/i.test(window.location.protocol);
+      document.querySelectorAll('img[data-asset]').forEach((img) => {
+        const rel = img.getAttribute('data-asset');
+        const applyFallback = () => {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = '1';
+          img.src = resolveFallback(rel);
+        };
+        img.addEventListener('error', applyFallback);
+        if (isSandboxedPreview || (img.complete && img.naturalWidth === 0)) {
+          applyFallback();
+        }
+      });
 
       // Lightbox for score sheets
       const lb = document.getElementById('lightbox');
       const lbImg = document.getElementById('lightboxImg');
+      const lbClose = document.getElementById('lightboxClose');
+      function closeLb() {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+      }
       document.querySelectorAll('[data-zoom]').forEach((el) => {
         el.addEventListener('click', () => {
-          lbImg.src = el.dataset.zoom;
+          const innerImg = el.querySelector('img');
+          const src = (innerImg && innerImg.currentSrc) || (isSandboxedPreview ? resolveFallback(el.dataset.zoom) : el.dataset.zoom);
+          lbImg.src = src;
           lb.classList.add('open');
+          lb.setAttribute('aria-hidden', 'false');
         });
       });
-      lb.addEventListener('click', () => lb.classList.remove('open'));
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') lb.classList.remove('open');
+      lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbImg) closeLb(); });
+      if (lbClose) lbClose.addEventListener('click', closeLb);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+      // Copy WeChat buttons (desktop + mobile sticky bar)
+      async function copyText(val) {
+        try {
+          await navigator.clipboard.writeText(val);
+        } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+      }
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          await copyText(btn.dataset.copy);
+          const orig = btn.textContent;
+          btn.textContent = '已复制微信';
+          setTimeout(() => { btn.textContent = orig; }, 1600);
+        });
       });
 
-      // Quiet WeChat copy
-      const copyBtn = document.getElementById('copyWxBtn');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', async () => {
-          const val = copyBtn.dataset.copy;
-          try { await navigator.clipboard.writeText(val); } catch (e) {
-            const ta = document.createElement('textarea');
-            ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
-            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-          }
-          const orig = copyBtn.textContent;
-          copyBtn.textContent = '已复制';
-          setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+      // Clicking any course/track CTA pre-selects the topic in the inquiry form
+      const topicSelect = document.getElementById('cTopic');
+      document.querySelectorAll('[data-pick-topic]').forEach((link) => {
+        link.addEventListener('click', () => {
+          if (topicSelect) topicSelect.value = link.dataset.pickTopic;
         });
-      }
+      });
 
       // FormSubmit AJAX
       const form = document.getElementById('consultForm');
@@ -901,6 +1346,8 @@
         e.preventDefault();
         const topic = document.getElementById('cTopic').value;
         const stage = document.getElementById('cStage').value;
+        const school = document.getElementById('cSchool').value.trim() || '未填写';
+        const score = document.getElementById('cScore').value.trim() || '未填写';
         const timeline = document.getElementById('cTimeline').value.trim() || '未填写';
         const name = document.getElementById('cName').value.trim();
         const contact = document.getElementById('cContact').value.trim();
@@ -911,8 +1358,8 @@
           return;
         }
 
-        if (window.location.protocol === 'file:') {
-          showStatus('当前为本地预览模式，网站上线后提交将自动发送至顾问邮箱；您也可以直接添加微信 blocksxxxx7。', false);
+        if (window.location.protocol === 'file:' || isSandboxedPreview) {
+          showStatus('当前为本地预览模式，线上访问时提交将自动发送至顾问邮箱；您也可以直接添加微信 blocksxxxx7。', false);
           return;
         }
 
@@ -923,20 +1370,22 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
-              _subject: '[Tarnbridge 预约咨询] ' + topic + ' - ' + name,
+              _subject: '[Tarnbridge 免费评估] ' + topic + ' - ' + name,
               _template: 'table',
               _captcha: 'false',
               咨询方向: topic,
               学生学段: stage,
+              学校与专业: school,
+              成绩与现状: score,
               时间节点: timeline,
               称呼: name,
               联系方式: contact,
-              情况说明: note
+              补充说明: note
             })
           });
           const data = await res.json();
           if (res.ok && (data.success === true || data.success === 'true')) {
-            showStatus('已收到您的预约信息，我们通常会在 24 小时内与您联系；如有紧急学业情况，也可直接添加微信 blocksxxxx7。', false);
+            showStatus('已收到您的评估信息，我们通常会在 24 小时内与您联系并发送对应参考资料；如有紧急学业情况，也可直接添加微信 blocksxxxx7。', false);
             form.reset();
           } else {
             showStatus('提交未成功，请稍后重试，或直接添加微信 blocksxxxx7 联系我们。', true);
@@ -945,7 +1394,7 @@
           showStatus('网络连接异常，请稍后重试，或直接添加微信 blocksxxxx7 联系我们。', true);
         } finally {
           btn.disabled = false;
-          btn.textContent = '提交预约';
+          btn.textContent = '提交免费评估';
         }
       });
     })();

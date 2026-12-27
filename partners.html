@@ -295,15 +295,15 @@
 
           <div class="proof-strip">
             <figure>
-              <img src="assets/proof-pte-90.jpg" alt="PTE 90 分满分成绩单" />
+              <img src="assets/proof-pte-90.jpg" data-asset="assets/proof-pte-90.jpg" alt="PTE 90 分满分成绩单" />
               <figcaption><span class="zh">近期学员 PTE 90 满分实录</span><span class="en">Recent student: PTE 90 / 90</span></figcaption>
             </figure>
             <figure>
-              <img src="assets/proof-toefl-110.jpg" alt="新托福 110 分成绩单" />
+              <img src="assets/proof-toefl-110.jpg" data-asset="assets/proof-toefl-110.jpg" alt="新托福 110 分成绩单" />
               <figcaption><span class="zh">新托福 5.5/6（110/120）</span><span class="en">TOEFL 5.5/6 (110/120)</span></figcaption>
             </figure>
             <figure>
-              <img src="assets/proof-feedback-pte.jpg" alt="家长真实反馈（已脱敏）" />
+              <img src="assets/proof-feedback-pte.jpg" data-asset="assets/proof-feedback-pte.jpg" alt="家长真实反馈（已脱敏）" />
               <figcaption><span class="zh">脱敏家长课后真实反馈</span><span class="en">Anonymized parent feedback</span></figcaption>
             </figure>
           </div>
@@ -506,6 +506,22 @@
         } finally {
           btn.disabled = false;
         }
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      const REMOTE_BASE = 'https://jimmybillie.github.io/tarnbridge-advisory/';
+      const isSandboxedPreview = /^(about|blob|data):$/i.test(window.location.protocol);
+      document.querySelectorAll('img[data-asset]').forEach((img) => {
+        const rel = img.getAttribute('data-asset');
+        const applyFallback = () => {
+          if (img.dataset.fallbackApplied) return;
+          img.dataset.fallbackApplied = '1';
+          img.src = REMOTE_BASE + rel.replace(/^\.?\//, '');
+        };
+        img.addEventListener('error', applyFallback);
+        if (isSandboxedPreview || (img.complete && img.naturalWidth === 0)) applyFallback();
       });
     })();
   </script>
