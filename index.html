@@ -1317,7 +1317,8 @@
 
   <script>
     (function () {
-      const FORM_ENDPOINT = ['https://', 'formsubmit.co', '/ajax/', 'jimmyvivian0313@gmail.com'].join('');
+      const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+      const WEB3FORMS_KEY = 'a5ef5ce1-3afa-47b6-8abb-60a6a3b3a40a';
       const isSandboxedPreview = /^(about|blob|data):$/i.test(window.location.protocol);
 
       // Lightbox for score sheets
@@ -1413,9 +1414,9 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({
-              _subject: '[Tarnbridge 免费评估] ' + topic + ' - ' + name,
-              _template: 'table',
-              _captcha: 'false',
+              access_key: WEB3FORMS_KEY,
+              subject: '[Tarnbridge 免费评估] ' + topic + ' - ' + name,
+              from_name: 'Tarnbridge 官网评估单',
               咨询方向: topic,
               学生学段: stage,
               学校与专业: school,
