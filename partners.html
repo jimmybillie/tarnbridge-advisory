@@ -509,21 +509,5 @@
       });
     })();
   </script>
-  <script>
-    (function () {
-      const REMOTE_BASE = 'https://jimmybillie.github.io/tarnbridge-advisory/';
-      const isSandboxedPreview = /^(about|blob|data):$/i.test(window.location.protocol);
-      document.querySelectorAll('img[data-asset]').forEach((img) => {
-        const rel = img.getAttribute('data-asset');
-        const applyFallback = () => {
-          if (img.dataset.fallbackApplied) return;
-          img.dataset.fallbackApplied = '1';
-          img.src = REMOTE_BASE + rel.replace(/^\.?\//, '');
-        };
-        img.addEventListener('error', applyFallback);
-        if (isSandboxedPreview || (img.complete && img.naturalWidth === 0)) applyFallback();
-      });
-    })();
-  </script>
 </body>
 </html>

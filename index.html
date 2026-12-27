@@ -1255,28 +1255,8 @@
 
   <script>
     (function () {
-      const REMOTE_BASE = 'https://jimmybillie.github.io/tarnbridge-advisory/';
       const FORM_ENDPOINT = ['https://', 'formsubmit.co', '/ajax/', 'jimmyvivian0313@gmail.com'].join('');
-
-      // Bulletproof image loader: works on GitHub Pages, local file://, AND sandboxed IDE preview panes
-      function resolveFallback(relPath) {
-        if (!relPath || /^https?:\/\//i.test(relPath)) return relPath;
-        return REMOTE_BASE + relPath.replace(/^\.?\//, '');
-      }
-
       const isSandboxedPreview = /^(about|blob|data):$/i.test(window.location.protocol);
-      document.querySelectorAll('img[data-asset]').forEach((img) => {
-        const rel = img.getAttribute('data-asset');
-        const applyFallback = () => {
-          if (img.dataset.fallbackApplied) return;
-          img.dataset.fallbackApplied = '1';
-          img.src = resolveFallback(rel);
-        };
-        img.addEventListener('error', applyFallback);
-        if (isSandboxedPreview || (img.complete && img.naturalWidth === 0)) {
-          applyFallback();
-        }
-      });
 
       // Lightbox for score sheets
       const lb = document.getElementById('lightbox');
@@ -1289,10 +1269,11 @@
       document.querySelectorAll('[data-zoom]').forEach((el) => {
         el.addEventListener('click', () => {
           const innerImg = el.querySelector('img');
-          const src = (innerImg && innerImg.currentSrc) || (isSandboxedPreview ? resolveFallback(el.dataset.zoom) : el.dataset.zoom);
-          lbImg.src = src;
-          lb.classList.add('open');
-          lb.setAttribute('aria-hidden', 'false');
+          if (innerImg && innerImg.src) {
+            lbImg.src = innerImg.src;
+            lb.classList.add('open');
+            lb.setAttribute('aria-hidden', 'false');
+          }
         });
       });
       lb.addEventListener('click', (e) => { if (e.target === lb || e.target === lbImg) closeLb(); });
