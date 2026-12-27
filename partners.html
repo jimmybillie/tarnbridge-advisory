@@ -173,6 +173,7 @@
     .band {
       padding-block: clamp(54px, 7vw, 104px);
       border-top: 1px solid var(--rule);
+      scroll-margin-top: 76px;
     }
     .band-stone { background: var(--stone); }
 
@@ -634,8 +635,8 @@
               <dd><span class="zh">国际学校 9–12 年级家庭、英美澳加港新海外在读生、国内保研/港澳双轨学生</span><span class="en">International school families (G9–12), overseas university students, domestic dual-track applicants</span></dd>
             </div>
             <div class="fact-row">
-              <dt><span class="zh">合规与边界</span><span class="en">Compliance</span></dt>
-              <dd><span class="zh">只做前端筛选与合规转介，严守学术诚信，拒绝论文代写与违规保分</span><span class="en">Strict academic integrity; no essay writing or improper guarantees</span></dd>
+              <dt><span class="zh">协作原则</span><span class="en">Collaboration Principle</span></dt>
+              <dd><span class="zh">专注前端筛选与高质量引荐，权责清晰、流程透明、严格保护客户隐私</span><span class="en">Focused on upstream pre-qualification, clear attribution, and client confidentiality</span></dd>
             </div>
           </dl>
 
@@ -766,8 +767,8 @@
           <span class="chapter-num">03 · CONTACT</span>
           <h2 class="zh">商务联络</h2>
           <h2 class="en">Partner Contact</h2>
-          <p class="zh">仅与资质正规、收费透明的团队与持牌律所合作；拒绝代写与违规保分。</p>
-          <p class="en">Reputable institutions and licensed law firms only. Strictly no essay writing or improper guarantees.</p>
+          <p class="zh">期待与交付口碑扎实、收费透明的专业团队及海外持牌律所建立长期稳健合作。</p>
+          <p class="en">We partner with established specialist teams and licensed overseas law firms committed to transparent delivery.</p>
         </div>
 
         <div class="contact-wrap">
@@ -956,6 +957,8 @@
         }
 
         btn.disabled = true;
+        const origBtnHtml = btn.innerHTML;
+        btn.textContent = isEn ? 'Submitting...' : '正在提交...';
         try {
           const res = await fetch(FORM_ENDPOINT, {
             method: 'POST',
@@ -985,6 +988,7 @@
           showStatus(isEn ? 'Network error. Please email jimmyvivian0313@gmail.com.' : '网络异常，请稍后重试或直接联系微信 visaplan777。', true);
         } finally {
           btn.disabled = false;
+          btn.innerHTML = origBtnHtml;
         }
       });
     })();
