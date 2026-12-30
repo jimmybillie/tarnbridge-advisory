@@ -330,6 +330,30 @@
       white-space: nowrap;
     }
 
+    .scenario-strip {
+      margin-top: 22px;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+    .scenario-strip h4 {
+      font-family: var(--serif);
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--forest);
+      margin-bottom: 12px;
+    }
+    .scenario-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--ink-2);
+      line-height: 1.7;
+    }
+    .scenario-list li strong { color: var(--forest); font-weight: 600; }
+
     /* Advisor Credentials Block */
     .advisor-card {
       display: grid;
@@ -621,16 +645,16 @@
         <span class="brand-sub">学术发表与申博规划</span>
       </div>
       <nav class="nav" aria-label="主导航">
-        <a href="#services">SCI 润色与修回</a>
-        <a href="#services">考博与保研规划</a>
+        <a href="#sci">SCI 润色与修回</a>
+        <a href="#phd">考博与保研规划</a>
         <a href="#advisor">学术背景</a>
         <a href="#intake" class="nav-cta">预约初诊</a>
       </nav>
     </div>
     <nav class="mobile-subnav" aria-label="快捷导航">
       <div class="mobile-subnav-inner">
-        <a href="#services">SCI 润色与修回</a>
-        <a href="#services">考博与保研规划</a>
+        <a href="#sci">SCI 润色与修回</a>
+        <a href="#phd">考博与保研规划</a>
         <a href="#advisor">学术背景</a>
         <a href="#intake">预约免费初诊</a>
       </div>
@@ -656,8 +680,8 @@
         <div class="method-grid">
           <div class="method-card">
             <span>01 · 稿件与背景初诊</span>
-            <h3>先看硬条件，不贩卖焦虑</h3>
-            <p>逐项核对目标期刊要求与语言症结，或本科/硕士科研基础与目标博导课题契合度，先给出客观可行的判断。</p>
+            <h3>先核对硬条件与真实差距</h3>
+            <p>逐项核对目标期刊语言要求与审稿痛点，或本科/硕士科研基础与目标博导课题契合度，先给出客观可行的判断。</p>
           </div>
           <div class="method-card">
             <span>02 · 学科对口配置</span>
@@ -688,22 +712,22 @@
             <span>临床医生晋升 · 高校硕博 · 2027 考博保研</span>
           </div>
           <div class="track-grid">
-            <article class="track-card">
+            <article id="sci" class="track-card" style="scroll-margin-top: 96px;">
               <div class="track-thumb-wrap">
                 <img src="assets/case-domestic.jpg" loading="lazy" alt="合规 SCI 与 SSCI 英文母语润色与修回支持" />
               </div>
               <div class="track-body">
                 <span class="track-tag">临床医生晋升 · 硕博发刊</span>
                 <h3>合规 SCI / SSCI 英文润色与修回支持</h3>
-                <p>面向三甲医院临床医生职称晋升与高校硕博投稿刚需，提供符合国际主流出版商规范的母语级英文润色、官方语言润色证明、Major / Minor Revision 审稿意见逐条回复优化及投稿前格式核校。</p>
+                <p>面向三甲医院临床医生职称晋升与高校硕博投稿刚需，提供符合国际主流出版商规范的同领域母语级英文润色、官方语言润色证明、Major / Minor Revision 审稿意见逐条回复优化及投稿前格式核校。</p>
                 <div class="track-foot">
-                  <small>严格遵循出版伦理 · 不涉任何学术不端</small>
+                  <small>同领域母语编辑 · 可提供官方润色证明与正规票据</small>
                   <a href="#intake" class="track-cta" data-pick-track="合规 SCI / SSCI 英文润色与润色证明">评估稿件与修回 →</a>
                 </div>
               </div>
             </article>
 
-            <article class="track-card">
+            <article id="phd" class="track-card" style="scroll-margin-top: 96px;">
               <div class="track-thumb-wrap">
                 <img src="assets/collab-admissions.jpg" loading="lazy" alt="2027 国内考博申请考核制与保研双轨规划" />
               </div>
@@ -717,6 +741,15 @@
                 </div>
               </div>
             </article>
+          </div>
+
+          <div class="scenario-strip">
+            <h4>典型承接场景与交付说明</h4>
+            <ul class="scenario-list">
+              <li><strong>SCI 限期修回急单：</strong>审稿人提出语言问题、仅剩 7–14 天修回窗口 → 匹配同领域母语编辑加急润色，配套期刊认可的官方语言润色证明、Response Letter 逐条润色及科研经费报销所需正规票据。</li>
+              <li><strong>2027 考博申请考核 / 在职博士：</strong>有临床或科研基础但不知如何筛选博导、打磨研究计划书（RP） → 按医学、理工、经管、人文细分学科匹配对应背景导师，推进套磁、RP 重构与复试演练。</li>
+              <li><strong>本科保研与双轨兜底：</strong>双非或绩点边缘大三生纠结单冲保研还是港新/英澳兜底 → 同步评估夏令营硬门槛与海外申请时间线，避免孤注一掷。</li>
+            </ul>
           </div>
         </div>
       </div>
@@ -737,7 +770,7 @@
             <div class="advisor-meta">
               <span>FOUNDING ACADEMIC LEAD · 创始学术负责人</span>
               <h3>Jimmy</h3>
-              <p>英国埃克塞特大学（University of Exeter）硕士，7–8 年一线英文学术写作与高阶标化教学经验，累计服务 500+ 海内外学者与高校家庭。本人实考雅思学术类 8.5（阅读 9.0）、新托福 6.0 满分（118/120，CEFR C2）。熟悉国际期刊英文学术表达规范与博导审查关注点，坚持以扎实的学术标准把关前期诊断与方案落地。</p>
+              <p>英国埃克塞特大学（University of Exeter）硕士，7–8 年一线英文学术写作与高阶标化教学经验，累计服务 500+ 海内外学者与高校家庭。本人实考雅思学术类 8.5（阅读 9.0）、新托福 6.0 满分（118/120，CEFR C2）。英文学术表达与前期初诊由创始团队把关；细分学科润色与申博辅导则按医学、理工、经管等具体领域，协同对应学科背景的母语博士编辑及资深申博导师共同交付。</p>
             </div>
           </div>
 

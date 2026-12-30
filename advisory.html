@@ -330,6 +330,19 @@
       white-space: nowrap;
     }
 
+    .emergency-strip {
+      margin-top: 22px;
+      padding: 16px 20px;
+      background: var(--paper-soft);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--bronze);
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      color: var(--ink-2);
+      line-height: 1.72;
+    }
+    .emergency-strip strong { color: var(--forest); }
+
     /* Advisor Credentials Block */
     .advisor-card {
       display: grid;
@@ -655,7 +668,7 @@
           <div class="method-card">
             <span>01 · 精准定案</span>
             <h3>先理清时间线与核心风险</h3>
-            <p>围绕申请季节点、在读危机窗口或求职招聘周期，快速拆解背景短板与关键突破口，不做笼统推销。</p>
+            <p>围绕申请季节点、在读危机窗口或求职招聘周期，快速拆解背景短板与关键突破口，直接给出可执行路径。</p>
           </div>
           <div class="method-card">
             <span>02 · 垂直专家协同</span>
@@ -692,11 +705,11 @@
               </div>
               <div class="track-body">
                 <span class="track-tag">英美顶校背提 · 1v1 导师课题</span>
-                <h3>海外顶校科研与学术夏校规划</h3>
-                <p>面向冲刺英美港新顶尖名校的国际高中生与本科生，围绕理工、计算机、商科及人文社科方向规划 1v1 导师制科研课题、独立论文产出及牛剑藤校官方学术夏校路径。</p>
+                <h3>海外名校申请、顶校科研与学术夏校</h3>
+                <p>面向冲刺英美澳加港新顶尖名校的国际高中生与本科生，涵盖常规名校本硕申请全案，以及理工、计算机、商科与人文方向的 1v1 导师制科研课题、论文产出及官方学术夏校规划。</p>
                 <div class="track-foot">
-                  <small>1v1 学术课题 · 竞赛论文 · 官方夏校</small>
-                  <a href="#intake" class="track-cta" data-pick-track="海外顶校科研与学术夏校规划">评估科研与夏校方向 →</a>
+                  <small>名校本硕全案 · 1v1 学术科研 · 官方夏校</small>
+                  <a href="#intake" class="track-cta" data-pick-track="海外名校本硕申请 / 科研与夏校规划">评估申请与科研方向 →</a>
                 </div>
               </div>
             </article>
@@ -741,10 +754,14 @@
                 <p>聚焦三类高壁垒海外路径：北美大厂 SDE / DS / AI 技术面试与内推辅导、英国顶尖私校备考与法定监护安排，以及美本 NCAA 体育特长生校队招募与奖学金规划。</p>
                 <div class="track-foot">
                   <small>北美求职 · 英国低龄顶私 · NCAA 体育</small>
-                  <a href="#intake" class="track-cta" data-pick-track="北美高薪求职（SDE / DS / AI）辅导">预约专项路径评估 →</a>
+                  <a href="#intake" class="track-cta" data-pick-track="北美求职 / 英国低龄顶私 / NCAA 体育专项">预约专项路径评估 →</a>
                 </div>
               </div>
             </article>
+          </div>
+
+          <div class="emergency-strip">
+            <strong>紧急学业预警提示：</strong>如刚收到学校挂科劝退、学术不端听证会或签证风险通知，<strong>请先不要仓促回复书面认错邮件</strong>，保留学校原文邮件与成绩单，直接添加微信 <strong>visaplan777</strong> 备注「紧急申诉」，优先在 48 小时窗口内梳理应对方案。
           </div>
         </div>
       </div>
@@ -820,12 +837,10 @@
             <div class="line-field">
               <label for="aTrack">您咨询的海外专项<span class="req">*</span></label>
               <select id="aTrack" name="track">
-                <option value="海外顶校科研与学术夏校规划">海外顶校科研与学术夏校规划</option>
+                <option value="海外名校本硕申请 / 科研与夏校规划">海外名校本硕申请全案 / 顶校科研与学术夏校</option>
                 <option value="国际艺术、建筑与音乐作品集规划">国际艺术、建筑与音乐作品集规划</option>
-                <option value="海外学业申诉、听证会与签证合规">海外学业申诉、听证会与签证合规</option>
-                <option value="北美高薪求职（SDE / DS / AI）辅导">北美高薪求职（SDE / DS / AI）辅导</option>
-                <option value="英国低龄顶私申请与法定监护">英国低龄顶私申请与法定监护</option>
-                <option value="美本 NCAA 体育特长生升学规划">美本 NCAA 体育特长生升学规划</option>
+                <option value="海外学业申诉、听证会与签证合规">海外学业申诉、听证会与签证合规（急单优先）</option>
+                <option value="北美求职 / 英国低龄顶私 / NCAA 体育专项">北美求职（SDE/DS/AI）/ 英国低龄顶私 / NCAA 体育</option>
               </select>
             </div>
 
@@ -855,6 +870,7 @@
                 <label for="aBudget">大致预算范围</label>
                 <select id="aBudget" name="budget">
                   <option value="暂不确定，先沟通评估">暂不确定，先沟通评估</option>
+                  <option value="1 万 – 3 万">1 万 – 3 万（如单次申诉 / 求职辅导）</option>
                   <option value="3 万 – 6 万">3 万 – 6 万</option>
                   <option value="6 万 – 15 万">6 万 – 15 万</option>
                   <option value="15 万以上 / 视方案定">15 万以上 / 视方案定</option>
